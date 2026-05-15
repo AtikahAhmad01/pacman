@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pac-Maze</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(ellipse at center, #1a1a2e 0%, #0f0f1a 100%);
+      font-family: "Segoe UI", system-ui, sans-serif;
+      color: #eaeaea;
+    }
+    h1 {
+      margin: 0 0 0.5rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      font-size: 1.25rem;
+      color: #ffd93d;
+      text-shadow: 0 0 12px rgba(255, 217, 61, 0.4);
+    }
+    #wrap {
+      padding: 1rem;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.35);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    }
+    canvas {
+      display: block;
+      border-radius: 8px;
+      image-rendering: pixelated;
+      box-shadow: inset 0 0 0 3px #16213e;
+    }
+    #hud {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      margin-top: 0.75rem;
+      font-size: 0.95rem;
+    }
+    #hud span { opacity: 0.9; }
+    #msg {
+      margin-top: 0.75rem;
+      text-align: center;
+      min-height: 1.5rem;
+      font-size: 0.9rem;
+      color: #a8dadc;
+    }
+    kbd {
+      display: inline-block;
+      padding: 0.1em 0.45em;
+      border-radius: 4px;
+      background: #16213e;
+      border: 1px solid #0f3460;
+      font-size: 0.85em;
+    }
+  </style>
+</head>
+<body>
+  <h1>PAC-MAZE</h1>
+  <div id="wrap">
+    <canvas id="game" width="620" height="500" aria-label="Pac-Man game"></canvas>
+    <div id="hud">
+      <span>Score: <strong id="score">0</strong></span>
+      <span>Lives: <strong id="lives">3</strong></span>
+    </div>
+    <div id="msg">Use <kbd>Arrow keys</kbd> to move. Eat all dots to win.</div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
